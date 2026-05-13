@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emporio Armani — Meccanico DX Skeleton</title>
+  <meta name="description"
+    content="Experience the Emporio Armani Meccanico DX Automatic Skeleton Watch — where Italian craftsmanship meets mechanical artistry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- CART SIDEBAR -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Acquisition</h2>
+      <button class="cart-close" id="cartClose">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItemsList">
+      <div class="cart-empty-msg">Your collection is empty.</div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotalAmount">$0</span>
+      </div>
+      <button class="cart-checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">EMPORIO ARMANI</div>
+    <div class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Acquire</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="https://www.instagram.com/prod.salh?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+        class="nav-icon" title="Instagram" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a href="#" class="nav-icon" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+        </svg>
+      </a>
+      <a href="#" class="nav-icon" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path
+            d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.11 1 12 1 12s0 3.89.46 5.58a2.78 2.78 0 0 0 1.94 2c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.89 23 12 23 12s0-3.89-.46-5.58z">
+          </path>
+          <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+        </svg>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="#" class="nav-icon nav-cart" title="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span class="cart-badge">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section id="hero" class="hero-section">
+    <div class="hero-canvas-wrap">
+      <canvas id="heroCanvas"></canvas>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <p class="hero-sub" id="heroSub">Meccanico DX</p>
+        <h1 class="hero-title" id="heroTitle">
+          <span class="line">The Architecture</span>
+          <span class="line italic">of Time</span>
+        </h1>
+        <p class="hero-desc" id="heroDesc">An automatic skeleton movement, exposed in pure black. Italian design. Swiss
+          precision.</p>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" id="scrollHint">
+      <span>Scroll to explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- STATEMENT SECTION -->
+  <section id="statement" class="statement-section">
+    <div class="statement-inner">
+      <div class="statement-label">Philosophy</div>
+      <h2 class="statement-headline">
+        Not merely worn.<br />
+        <em>Experienced.</em>
+      </h2>
+      <p class="statement-body">
+        The Meccanico DX is a declaration. A mechanical movement laid bare —
+        every gear, every spring, every oscillation visible through an
+        open-worked dial. This is horology without pretense.
+      </p>
+    </div>
+    <div class="statement-stat-row">
+      <div class="stat-item">
+        <span class="stat-number">240</span>
+        <span class="stat-label">Parts</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">42</span>
+        <span class="stat-label">Hour Reserve</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">48</span>
+        <span class="stat-label">mm Case</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-number">∞</span>
+        <span class="stat-label">Precision</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION SECTION -->
+  <section id="collection" class="collection-section">
+    <div class="collection-canvas-wrap">
+      <canvas id="collectionCanvas"></canvas>
+      <div class="collection-canvas-overlay"></div>
+    </div>
+    <div class="collection-content">
+      <div class="collection-header">
+        <p class="section-eyebrow">The Series</p>
+        <h2 class="section-title">A Curated<br /><em>Selection.</em></h2>
+      </div>
+      <div class="collection-grid">
+        <div class="collection-item" data-delay="0">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-001.jpg" alt="Nocturnal Black" />
+            <div class="collection-detail-overlay">
+              <span>DLC Coating</span>
+              <span>48mm Case</span>
+              <span>Skeleton Dial</span>
+            </div>
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Nocturnal Black</h3>
+            <p class="collection-price">$800</p>
+          </div>
+        </div>
+        <div class="collection-item" data-delay="100">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-050.jpg" alt="Titanium Frost" />
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Titanium Frost</h3>
+            <p class="collection-price">$785</p>
+          </div>
+        </div>
+        <div class="collection-item" data-delay="200">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-100.jpg" alt="Midnight Silver" />
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Midnight Silver</h3>
+            <p class="collection-price">$745</p>
+          </div>
+        </div>
+        <div class="collection-item" data-delay="300">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-150.jpg" alt="Cobalt Pulse" />
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Cobalt Pulse</h3>
+            <p class="collection-price">$825</p>
+          </div>
+        </div>
+        <div class="collection-item" data-delay="400">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-200.jpg" alt="Obsidian Rose" />
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Obsidian Rose</h3>
+            <p class="collection-price">$895</p>
+          </div>
+        </div>
+        <div class="collection-item" data-delay="500">
+          <div class="collection-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-240.jpg" alt="Venetian Gold" />
+            <button class="collection-add-cart" title="Add to Cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="collection-info">
+            <h3 class="collection-name">Venetian Gold</h3>
+            <p class="collection-price">$1,150</p>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section id="features" class="features-section">
+    <div class="features-canvas-wrap">
+      <canvas id="featuresCanvas"></canvas>
+      <div class="features-canvas-overlay"></div>
+    </div>
+    <div class="features-content">
+      <div class="features-header">
+        <p class="section-eyebrow">Craftsmanship</p>
+        <h2 class="section-title">Every detail,<br /><em>intentional.</em></h2>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--large" data-delay="0">
+          <div class="feature-card-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-001.jpg" alt="Skeleton Movement" class="feature-img"
+              loading="lazy" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="feature-tag">Movement</span>
+            <h3 class="feature-name">Automatic Skeleton</h3>
+            <p class="feature-desc">Self-winding mechanical movement with full skeletonization reveals the beating heart
+              beneath the dial. No battery. No compromise.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" data-delay="100">
+          <div class="feature-card-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-080.jpg" alt="Precision Movement" class="feature-img"
+              loading="lazy" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="feature-tag">Precision</span>
+            <h3 class="feature-name">Swiss-Grade Accuracy</h3>
+            <p class="feature-desc">±15 seconds per day. A movement regulated to perform without fail across decades of
+              daily wear.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" data-delay="200">
+          <div class="feature-card-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-120.jpg" alt="DLC Case" class="feature-img"
+              loading="lazy" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="feature-tag">Case</span>
+            <h3 class="feature-name">DLC-Coated Steel</h3>
+            <p class="feature-desc">Diamond-like carbon coating applied to stainless steel creates an obsidian surface
+              that resists every scratch, every mark.</p>
+          </div>
+        </div>
+
+        <div class="feature-card" data-delay="300">
+          <div class="feature-card-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-190.jpg" alt="Open Work Dial" class="feature-img"
+              loading="lazy" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="feature-tag">Dial</span>
+            <h3 class="feature-name">Open-Work Architecture</h3>
+            <p class="feature-desc">The entire movement is exposed. Bridges, plates, and gears frame a window into
+              mechanical time-keeping in its purest form.</p>
+          </div>
+        </div>
+
+        <div class="feature-card feature-card--wide" data-delay="150">
+          <div class="feature-card-visual">
+            <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-140.jpg" alt="Link Bracelet" class="feature-img"
+              loading="lazy" />
+            <div class="feature-img-overlay"></div>
+          </div>
+          <div class="feature-card-content">
+            <span class="feature-tag">Bracelet</span>
+            <h3 class="feature-name">Integrated Link Bracelet</h3>
+            <p class="feature-desc">Machined from solid stainless steel with DLC treatment, the bracelet flows
+              seamlessly
+              from the case — a unified black sculpture on the wrist.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE SECTION -->
+  <section class="deep-dive-section">
+    <div class="deep-dive-inner">
+      <div class="deep-dive-text">
+        <p class="section-eyebrow">The Movement</p>
+        <h2 class="deep-dive-title">Assembled by<br /><em>hand.</em><br />Driven by motion.</h2>
+        <p class="deep-dive-body">Each Meccanico DX movement is assembled by master watchmakers in a process that takes
+          over 72 hours. The oscillating rotor harvests energy from the wearer's natural movements, winding the
+          mainspring without ever needing a crown to be turned.</p>
+        <p class="deep-dive-body">The display caseback reveals the decorated movement — côtes de Genève striping,
+          perlage finishing — details typically hidden. Here, they define the experience.</p>
+        <div class="deep-dive-specs">
+          <div class="spec-row">
+            <span class="spec-key">Movement</span>
+            <span class="spec-val">Automatic, Self-winding</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Frequency</span>
+            <span class="spec-val">28,800 bph / 4 Hz</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Power Reserve</span>
+            <span class="spec-val">42 Hours</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Water Resistance</span>
+            <span class="spec-val">50 Meters</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Lug Width</span>
+            <span class="spec-val">22 mm</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Crystal</span>
+            <span class="spec-val">Sapphire, Anti-reflective</span>
+          </div>
+        </div>
+      </div>
+      <div class="deep-dive-visual">
+        <div class="deep-dive-img-wrap">
+          <img src="../ezgif-8d7849e24155ebae-jpg/ezgif-frame-060.jpg" alt="Watch Movement Detail"
+            class="deep-dive-img" />
+          <div class="deep-dive-img-glow"></div>
+        </div>
+        <div class="deep-dive-annotation top-left">
+          <div class="annotation-dot"></div>
+          <div class="annotation-line"></div>
+          <span class="annotation-text">Balance Wheel</span>
+        </div>
+        <div class="deep-dive-annotation bottom-right">
+          <div class="annotation-dot"></div>
+          <div class="annotation-line"></div>
+          <span class="annotation-text">Automatic Rotor</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALS SECTION -->
+  <section class="materials-section">
+    <div class="materials-header">
+      <p class="section-eyebrow">Materials</p>
+      <h2 class="section-title">Black. Absolute.<br /><em>Uncompromising.</em></h2>
+    </div>
+    <div class="materials-grid">
+      <div class="material-item">
+        <div class="material-swatch swatch-dlc"></div>
+        <span class="material-name">DLC Steel</span>
+        <span class="material-desc">Diamond-Like Carbon coating. Hardness scale 9/10. Near-indestructible.</span>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch swatch-sapphire"></div>
+        <span class="material-name">Sapphire Crystal</span>
+        <span class="material-desc">Scratch-resistant synthetic sapphire with multi-layered anti-reflective
+          coating.</span>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch swatch-brass"></div>
+        <span class="material-name">Brass Bridges</span>
+        <span class="material-desc">Gold-tone movement bridges and plates finished with côtes de Genève.</span>
+      </div>
+      <div class="material-item">
+        <div class="material-swatch swatch-rubber"></div>
+        <span class="material-name">Rubber Strap Option</span>
+        <span class="material-desc">Matte vulcanized rubber strap, interchangeable for sport or formal context.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section id="pricing" class="pricing-section">
+    <div class="pricing-header">
+      <p class="section-eyebrow">Ownership</p>
+      <h2 class="section-title">Choose your<br /><em>edition.</em></h2>
+      <p class="pricing-sub">Each piece is individually numbered. Each is a lifetime investment.</p>
+    </div>
+
+    <div class="pricing-cards">
+
+      <div class="pricing-card" id="pricingEssential">
+        <div class="pricing-card-top">
+          <span class="pricing-tier">Essential</span>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">800</span>
+          </div>
+          <span class="pricing-period">One-time</span>
+        </div>
+        <div class="pricing-separator"></div>
+        <ul class="pricing-features-list">
+          <li><span class="check">✦</span> Meccanico DX Automatic</li>
+          <li><span class="check">✦</span> DLC Stainless Steel Case</li>
+          <li><span class="check">✦</span> Skeleton Dial</li>
+          <li><span class="check">✦</span> Integrated Bracelet</li>
+          <li><span class="check">✦</span> 2-Year Manufacture Warranty</li>
+          <li><span class="check">✦</span> Certificate of Authenticity</li>
+        </ul>
+        <a href="#" class="pricing-cta pricing-cta--ghost">Acquire Now</a>
+      </div>
+
+      <div class="pricing-card pricing-card--featured" id="pricingSignature">
+        <div class="pricing-badge">Most Desired</div>
+        <div class="pricing-card-top">
+          <span class="pricing-tier">Signature</span>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">1,195</span>
+          </div>
+          <span class="pricing-period">One-time</span>
+        </div>
+        <div class="pricing-separator"></div>
+        <ul class="pricing-features-list">
+          <li><span class="check">✦</span> Everything in Essential</li>
+          <li><span class="check">✦</span> Display Caseback</li>
+          <li><span class="check">✦</span> Matte Rubber Strap Included</li>
+          <li><span class="check">✦</span> Hand-numbered Limited Edition</li>
+          <li><span class="check">✦</span> 5-Year Manufacture Warranty</li>
+          <li><span class="check">✦</span> White-glove Delivery</li>
+          <li><span class="check">✦</span> Complimentary Engraving</li>
+        </ul>
+        <a href="#" class="pricing-cta pricing-cta--primary">Acquire Now</a>
+      </div>
+
+      <div class="pricing-card" id="pricingAtelier">
+        <div class="pricing-card-top">
+          <span class="pricing-tier">Atelier</span>
+          <div class="pricing-amount">
+            <span class="pricing-currency">$</span>
+            <span class="pricing-value">2,450</span>
+          </div>
+          <span class="pricing-period">One-time</span>
+        </div>
+        <div class="pricing-separator"></div>
+        <ul class="pricing-features-list">
+          <li><span class="check">✦</span> Everything in Signature</li>
+          <li><span class="check">✦</span> Bespoke Engraving</li>
+          <li><span class="check">✦</span> Private Atelier Visit, Milan</li>
+          <li><span class="check">✦</span> Rosewood Presentation Box</li>
+          <li><span class="check">✦</span> Lifetime Servicing</li>
+          <li><span class="check">✦</span> Personal Watchmaker Consultation</li>
+          <li><span class="check">✦</span> Numbered 1 of 50 Globally</li>
+        </ul>
+        <a href="#" class="pricing-cta pricing-cta--ghost">Inquire</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-header">
+        <p class="section-eyebrow">Assistance</p>
+        <h2 class="section-title">Inquire for<br /><em>Acquisition.</em></h2>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" id="firstName" placeholder=" " required />
+            <label for="firstName">First Name</label>
+          </div>
+          <div class="form-group">
+            <input type="text" id="lastName" placeholder=" " required />
+            <label for="lastName">Last Name</label>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <input type="email" id="email" placeholder=" " required />
+            <label for="email">Email Address</label>
+          </div>
+          <div class="form-group">
+            <select id="interest" required>
+              <option value="" disabled selected hidden></option>
+              <option value="nocturnal">Nocturnal Black</option>
+              <option value="midnight">Midnight Silver</option>
+              <option value="obsidian">Obsidian Rose</option>
+              <option value="atelier">Atelier Bespoke</option>
+            </select>
+            <label for="interest">Interested Edition</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <textarea id="message" placeholder=" " rows="4"></textarea>
+          <label for="message">Message</label>
+        </div>
+        <button type="submit" class="contact-submit">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL / QUOTE SECTION -->
+  <section class="quote-section">
+    <div class="quote-inner">
+      <div class="quote-mark">"</div>
+      <blockquote class="quote-text">
+        Time is the most precious luxury. This watch makes that truth visible.
+      </blockquote>
+      <cite class="quote-author">— Giorgio Armani</cite>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-col footer-col--brand">
+          <div class="footer-brand">EMPORIO ARMANI</div>
+          <p class="footer-about">Meccanico DX series represents the pinnacle of Italian mechanical artistry. A legacy
+            of precision, born in Milan.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Navigation</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Acquire</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Support</h4>
+          <ul class="footer-links-list">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Care Guide</a></li>
+            <li><a href="#">Authenticity</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col--contact">
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-contact-list">
+            <li>
+              <span class="contact-label">Email</span>
+              <a href="mailto:concierge@armani-watch.com">concierge@armani-watch.com</a>
+            </li>
+            <li>
+              <span class="contact-label">Phone</span>
+              <a href="tel:+390212345678">+39 02 1234 5678</a>
+            </li>
+            <li>
+              <span class="contact-label">Location</span>
+              <span>Via Borgonuovo, 11, 20121 Milano MI, Italy</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">Created by SALIH CK</p>
+        <div class="footer-social-minimal">
+          <a href="https://www.instagram.com/prod.salh?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+            class="footer-icon" title="Instagram" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="#" class="footer-icon" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="#" class="footer-icon" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+              stroke-linejoin="round">
+              <path
+                d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.11 1 12 1 12s0 3.89.46 5.58a2.78 2.78 0 0 0 1.94 2c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.89 23 12 23 12s0-3.89-.46-5.58z">
+              </path>
+              <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
