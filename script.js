@@ -1,6 +1,6 @@
-gsap.registerPlugin(ScrollTrigger);
+﻿gsap.registerPlugin(ScrollTrigger);
 
-/* ── Canvas Frame Animation ── */
+/* â”€â”€ Canvas Frame Animation â”€â”€ */
 const canvas = document.getElementById('heroCanvas');
 const ctx = canvas.getContext('2d');
 const totalFrames = 240;
@@ -122,7 +122,7 @@ if (featuresCanvas) {
   });
 }
 
-/* ── Navbar Scroll ── */
+/* â”€â”€ Navbar Scroll â”€â”€ */
 ScrollTrigger.create({
   start: 'top -80',
   onUpdate: (self) => {
@@ -130,14 +130,14 @@ ScrollTrigger.create({
   }
 });
 
-/* ── Hero Text Entrance ── */
+/* â”€â”€ Hero Text Entrance â”€â”€ */
 gsap.timeline({ delay: 0.3 })
   .to('#heroSub', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' })
   .to('#heroTitle .line', { opacity: 1, y: 0, duration: 1.1, stagger: 0.18, ease: 'power3.out' }, '-=0.6')
   .to('#heroDesc', { opacity: 1, y: 0, duration: 1, ease: 'power3.out' }, '-=0.6')
   .to('#scrollHint', { opacity: 1, duration: 0.8, ease: 'power2.out' }, '-=0.3');
 
-/* ── Scroll-triggered text fade on hero ── */
+/* â”€â”€ Scroll-triggered text fade on hero â”€â”€ */
 gsap.to('.hero-overlay', {
   opacity: 0,
   scrollTrigger: {
@@ -157,7 +157,7 @@ gsap.to('#scrollHint', {
   }
 });
 
-/* ── Statement Section ── */
+/* â”€â”€ Statement Section â”€â”€ */
 function animateIn(el, opts = {}) {
   const defaults = { opacity: 0, y: 50, duration: 1, ease: 'power3.out' };
   const finalOpts = { ...defaults, ...opts, opacity: 1, y: 0 };
@@ -185,7 +185,7 @@ gsap.fromTo('.stat-divider', { scaleY: 0 }, {
   scrollTrigger: { trigger: '.statement-stat-row', start: 'top 85%', toggleActions: 'play none none none' }
 });
 
-/* ── Collection Section ── */
+/* â”€â”€ Collection Section â”€â”€ */
 animateIn('.collection-header', { duration: 1 });
 document.querySelectorAll('.collection-item').forEach((item) => {
   const delay = parseFloat(item.dataset.delay || 0) / 1000;
@@ -195,7 +195,7 @@ document.querySelectorAll('.collection-item').forEach((item) => {
   });
 });
 
-/* ── Features Section ── */
+/* â”€â”€ Features Section â”€â”€ */
 animateIn('.features-header', { duration: 1 });
 
 document.querySelectorAll('.feature-card').forEach((card) => {
@@ -206,7 +206,7 @@ document.querySelectorAll('.feature-card').forEach((card) => {
   });
 });
 
-/* ── Deep Dive ── */
+/* â”€â”€ Deep Dive â”€â”€ */
 animateIn('.section-eyebrow', { duration: 0.8 });
 gsap.fromTo('.deep-dive-title', { opacity: 0, y: 60 }, {
   opacity: 1, y: 0, duration: 1.2, ease: 'power3.out',
@@ -229,14 +229,14 @@ gsap.to('.deep-dive-annotation', {
   scrollTrigger: { trigger: '.deep-dive-visual', start: 'top 75%', toggleActions: 'play none none none' }
 });
 
-/* ── Materials ── */
+/* â”€â”€ Materials â”€â”€ */
 animateIn('.materials-header', { duration: 1 });
 gsap.fromTo('.material-item', { opacity: 0, y: 30 }, {
   opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out',
   scrollTrigger: { trigger: '.materials-grid', start: 'top 85%', toggleActions: 'play none none none' }
 });
 
-/* ── Contact Section ── */
+/* â”€â”€ Contact Section â”€â”€ */
 animateIn('.contact-header', { duration: 1 });
 gsap.fromTo('.contact-form', { opacity: 0, y: 40 }, {
   opacity: 1, y: 0, duration: 1.2, ease: 'power3.out',
@@ -285,14 +285,14 @@ if (contactForm) {
   });
 }
 
-/* ── Pricing ── */
+/* â”€â”€ Pricing â”€â”€ */
 animateIn('.pricing-header', { duration: 1 });
 gsap.fromTo('.pricing-card', { opacity: 0, y: 40 }, {
   opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: 'power3.out',
   scrollTrigger: { trigger: '.pricing-cards', start: 'top 85%', toggleActions: 'play none none none' }
 });
 
-/* ── Quote ── */
+/* â”€â”€ Quote â”€â”€ */
 gsap.fromTo('.quote-mark', { opacity: 0, scale: 0.8 }, {
   opacity: 1, scale: 1, duration: 1, ease: 'power3.out',
   scrollTrigger: { trigger: '.quote-section', start: 'top 80%', toggleActions: 'play none none none' }
@@ -306,7 +306,7 @@ gsap.fromTo('.quote-author', { opacity: 0 }, {
   scrollTrigger: { trigger: '.quote-author', start: 'top 90%', toggleActions: 'play none none none' }
 });
 
-/* ── Parallax on deep-dive image ── */
+/* â”€â”€ Parallax on deep-dive image â”€â”€ */
 gsap.to('.deep-dive-img', {
   yPercent: -8,
   ease: 'none',
@@ -318,7 +318,7 @@ gsap.to('.deep-dive-img', {
   }
 });
 
-/* ── Cart Functionality ── */
+/* â”€â”€ Cart Functionality â”€â”€ */
 let cartCount = 0;
 let cartItems = [];
 const cartBadge = document.querySelector('.cart-badge');
@@ -417,7 +417,7 @@ if (checkoutBtn) {
   });
 }
 
-/* ── Magnetic cursor effect ── */
+/* â”€â”€ Magnetic cursor effect â”€â”€ */
 document.querySelectorAll('.pricing-cta, .nav-links a').forEach(el => {
   el.addEventListener('mousemove', (e) => {
     const rect = el.getBoundingClientRect();
@@ -431,3 +431,27 @@ document.querySelectorAll('.pricing-cta, .nav-links a').forEach(el => {
     gsap.to(el, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,0.5)' });
   });
 });
+
+
+/* ── Mobile Menu Toggle ── */
+const navHamburger = document.getElementById("navHamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+const mobileLinks = document.querySelectorAll(".mobile-nav-links a");
+
+if (navHamburger && mobileMenu) {
+  navHamburger.addEventListener("click", () => {
+    const isActive = navHamburger.classList.toggle("active");
+    mobileMenu.classList.toggle("active", isActive);
+    document.body.style.overflow = isActive ? "hidden" : "";
+  });
+
+  mobileLinks.forEach((link, idx) => {
+    link.style.setProperty("--idx", idx);
+    link.addEventListener("click", () => {
+      navHamburger.classList.remove("active");
+      mobileMenu.classList.remove("active");
+      document.body.style.overflow = "";
+    });
+  });
+}
+
