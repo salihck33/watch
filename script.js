@@ -51,7 +51,7 @@ function padNum(n) { return String(n).padStart(3, '0'); }
 // Preload all frames
 for (let i = 1; i <= totalFrames; i++) {
   const img = new Image();
-  img.src = `../ezgif-8d7849e24155ebae-jpg/ezgif-frame-${padNum(i)}.jpg`;
+  img.src = `./ezgif-8d7849e24155ebae-jpg/ezgif-frame-${padNum(i)}.jpg`;
   img.onload = () => {
     imagesLoaded++;
     if (imagesLoaded === totalFrames) {
